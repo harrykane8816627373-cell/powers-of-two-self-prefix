@@ -8,7 +8,15 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
-## 本轮结果
+## 2026-12-29 的进展
+
+这次直接研究指定乘数 1。下述证明稿及数值结果仍不能解决无穷性。
+
+* [P1 的右根距离](research/2026-12-29-p1.md)给出 $qD_q\ll X^{1/3}$，并用对数线性形式的下界得到对所有充分大分母一致的 $D_q\ll q^{-\delta}$，其中 $\delta>0$。尚未把 $D_q$ 控制到目标的 $1/q$ 尺度。
+* [P2 的驻相公式](research/2026-12-29-p2.md)把一个充分条件缩小到显式有限频带，每个正频率至多需要两个整数项。证明了这一类带符号下界所需带宽的严格下限。主要障碍是剩余和的负方向估计。
+* [全层实验与复现方法](research/2026-12-29-checks.md)覆盖前九个分母的 66,122,695 层，精确判据找回 4 个已知解。只有两个满足更强的半单位距离条件。两套精度和插值参数的结果一致。
+
+## 前一轮结果
 
 | 研究对象 | 结果与边界 |
 |---|---|
@@ -39,9 +47,11 @@ python -m unittest discover -s tests -v
 python study.py roots --check
 python study.py bands --check
 python study.py scan --range 59 196 45298 90594
+python layers.py --count 3 --direct --check
+python phase.py --check
 ```
 
-3. 数值计算见 [cert.py](cert.py) 和 [study.py](study.py)。[数据说明](docs/03-computation.md)解释覆盖范围、精度、边界和双重核验方式。请用[研究记录模板](research/TEMPLATE.md)保留新尝试的结果和障碍。
+3. 早期实验见 [cert.py](cert.py)、[study.py](study.py) 和[数据说明](docs/03-computation.md)。本轮新增 [layers.py](layers.py) 和 [phase.py](phase.py)。完整重算请运行 `python layers.py --check`，需要几分钟。请用[研究记录模板](research/TEMPLATE.md)保留新尝试的结果和障碍。
 
 ## 相关资料
 
@@ -52,3 +62,5 @@ python study.py scan --range 59 196 45298 90594
 ## English summary
 
 Does the decimal expansion of $2^k$ start with $k$ infinitely often? The fixed case remains open here. These working notes derive a one-sided lattice-distance criterion, a partial matching-prefix result and a proposed almost-everywhere counting theorem for $10^\theta2^k$. The last theorem does not specialize to phase zero. See [the research queue](docs/04-next.md) for two explicit sufficient conditions and [the reproduction guide](docs/03-computation.md) for integer-only checks.
+
+The [fixed-phase distance notes](research/2026-12-29-p1.md) and [stationary phase reduction](research/2026-12-29-p2.md) address phase zero directly. The [new experiment](research/2026-12-29-checks.md) covers every right-root layer of the first nine selected scales.

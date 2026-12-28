@@ -2,6 +2,8 @@
 
 The fixed question is open in this repository. Prove or disprove that infinitely many positive integers k have the decimal expansion of 2^k starting with the full decimal expansion of k. Use Chinese for the main research notes. An English abstract is welcome.
 
+The 2026-12-29 follow-up is in research/2026-12-29-p1.md, research/2026-12-29-p2.md and research/2026-12-29-checks.md. Check these before redoing the first-order estimates. For a fast sanity check run `python layers.py --count 3 --direct --check` and `python phase.py --check`. After any change affecting the layer enumeration, also run `python layers.py --check` to reproduce all nine windows. A root window and an integer window have different endpoints. Keep sign-changing Fourier minorants separate from the nonnegative physical-space experiment.
+
 1. Read README.md, docs/01-distance.md and docs/04-next.md. For the metric route, audit docs/02-metric.md before extending it. Check the current Git diff and preserve work in progress.
 2. Keep four categories explicit. Distinguish a proof for the fixed phase 0, a statement for almost every phase, a conditional implication and a finite computation. Do not promote a result from one category to another without the missing argument.
 3. Keep the upper endpoint strict. Use the outward side of each root. Track q, X and the residue as the layer changes. Treat unresolved enclosures as unknown. Do not replace integer checks by binary floating point.
