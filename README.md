@@ -8,6 +8,14 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-29　真解间距与全区间搜索
+
+**有限范围的间距结论。** 若 $u<v$ 都是解，且 $u\le10^{2000}$，则 $v-u>\sqrt u$。[计算机辅助证明稿](research/2026-12-29-gaps.md)把可能违反结论的数对归到 985 个连分数渐近分数，再以整数区间算术全部排除。这个上限只用于间距。一个没有新解的区间也符合间距结论。
+
+* [局部斜率法](research/2026-12-29-blocks.md)把长约 $k^{2/3}$ 的一段指数压缩到一条候选直线上，解至多组成两段等差数列。计数和按段输出需要 $O(N^{1/3}\operatorname{polylog}N)$ 位运算。文中还给出两个偏小近似值推出真解的充分条件，并解释这一条件为什么很难反复满足。
+* [全尺度几何估计](research/2026-12-29-global.md)将上一轮特殊区间的格点上界推广到任意 $[N,2N]$，允许去掉一条异常直线。其余点数为 $O_\varepsilon(N^{3/10+\varepsilon})$。这份证明稿需要独立复核。
+* [复算记录](research/2026-12-29-block-checks.md)覆盖 $1\le k\le3\cdot10^{18}$ 的所有整数，得到 17 个已知解。通过 [pairs.py](pairs.py) 可复算间距，通过 [blocks.py](blocks.py) 可复算解集。[负区间之差](research/2026-12-29-blocks.md)给出两个变号仍不足以保证命中的反例。
+
 ## 2026-12-29 续篇　对偶和的两支
 
 **同一频率的两个候选互斥。** 令 $t=\{\ell\log_{10}2\}$，它们的驻点之比为 $(t+1)/t>2$，不可能同时落在 $(2,3)$。上一轮建议的同频配对因此不成立。
@@ -58,9 +66,11 @@ python study.py scan --range 59 196 45298 90594
 python layers.py --count 3 --direct --check
 python phase.py --check
 python dual.py --count 1 --check
+python pairs.py --check
+python blocks.py --limit 1000000000000
 ```
 
-3. 早期实验见 [cert.py](cert.py)、[study.py](study.py) 和[数据说明](docs/03-computation.md)。本轮新增 [layers.py](layers.py) 和 [phase.py](phase.py)。完整重算请运行 `python layers.py --check`，需要几分钟。请用[研究记录模板](research/TEMPLATE.md)保留新尝试的结果和障碍。
+3. 早期实验见 [cert.py](cert.py)、[study.py](study.py) 和[数据说明](docs/03-computation.md)。九个右根窗口见 [layers.py](layers.py) 和 [phase.py](phase.py)。重算全部右根窗口用 `python layers.py --check`。重算到 $3\cdot10^{18}$ 的全区间用 `python blocks.py --check`。两者各需几分钟。请用[研究记录模板](research/TEMPLATE.md)保留新尝试的结果和障碍。
 
 ## 相关资料
 
@@ -75,3 +85,5 @@ Does the decimal expansion of $2^k$ start with $k$ infinitely often? The fixed c
 The [fixed-phase distance notes](research/2026-12-29-p1.md) and [stationary phase reduction](research/2026-12-29-p2.md) address phase zero directly. The [new experiment](research/2026-12-29-checks.md) covers every right-root layer of the first nine selected scales.
 
 The [dual-sum follow-up](research/2026-12-29-dual.md) rules out same-frequency pairing, studies common divisors across frequencies and derives upper bounds using a [thin-strip lattice count](research/2026-12-29-dual-geometry.md). The one-sided estimate needed for infinitude remains unproved.
+
+The [gap argument](research/2026-12-29-gaps.md) certifies $v-u>\sqrt u$ for two hits $u<v$ with $u\le10^{2000}$. The [adaptive blocks](research/2026-12-29-blocks.md) give a compressed search and count in $O(N^{1/3}\operatorname{polylog}N)$ bit operations. The [complete enumeration](research/2026-12-29-block-checks.md) goes up to $3\cdot10^{18}$ and recovers 17 known hits.
