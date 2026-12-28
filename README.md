@@ -8,7 +8,15 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
-## 2026-12-29 的进展
+## 2026-12-29 续篇　对偶和的两支
+
+**同一频率的两个候选互斥。** 令 $t=\{\ell\log_{10}2\}$，它们的驻点之比为 $(t+1)/t>2$，不可能同时落在 $(2,3)$。上一轮建议的同频配对因此不成立。
+
+* [对偶和的算术结构](research/2026-12-29-dual.md)给出跨频率的倍数关系。证明稿将单支和的上界从绝对值估计 $O(\sqrt X)$ 降到 $O_\varepsilon(X^{3/10+\varepsilon})$。按最大公因数分组、组内相加后再取绝对值，所得总和为 $O_\varepsilon(X^{13/40+\varepsilon})$。两者仍允许正主项被抵消。
+* [几何引理](research/2026-12-29-dual-geometry.md)用六点行列式和抛物线的方向限制来估计窄带内的整数点。这里最需要独立检查的是差商等式 (D) 和使用它时的符号。
+* [带符号实验](research/2026-12-29-dual-checks.md)直接核对前两个尺度的两支、原始加权和与实际余项。两支先异号，后同为负。运行 `python dual.py --check` 可重算[数据](data/dual.jsonl)。
+
+## 2026-12-29 的第一轮进展
 
 这次直接研究指定乘数 1。下述证明稿及数值结果仍不能解决无穷性。
 
@@ -49,6 +57,7 @@ python study.py bands --check
 python study.py scan --range 59 196 45298 90594
 python layers.py --count 3 --direct --check
 python phase.py --check
+python dual.py --count 1 --check
 ```
 
 3. 早期实验见 [cert.py](cert.py)、[study.py](study.py) 和[数据说明](docs/03-computation.md)。本轮新增 [layers.py](layers.py) 和 [phase.py](phase.py)。完整重算请运行 `python layers.py --check`，需要几分钟。请用[研究记录模板](research/TEMPLATE.md)保留新尝试的结果和障碍。
@@ -64,3 +73,5 @@ python phase.py --check
 Does the decimal expansion of $2^k$ start with $k$ infinitely often? The fixed case remains open here. These working notes derive a one-sided lattice-distance criterion, a partial matching-prefix result and a proposed almost-everywhere counting theorem for $10^\theta2^k$. The last theorem does not specialize to phase zero. See [the research queue](docs/04-next.md) for two explicit sufficient conditions and [the reproduction guide](docs/03-computation.md) for integer-only checks.
 
 The [fixed-phase distance notes](research/2026-12-29-p1.md) and [stationary phase reduction](research/2026-12-29-p2.md) address phase zero directly. The [new experiment](research/2026-12-29-checks.md) covers every right-root layer of the first nine selected scales.
+
+The [dual-sum follow-up](research/2026-12-29-dual.md) rules out same-frequency pairing, studies common divisors across frequencies and derives upper bounds using a [thin-strip lattice count](research/2026-12-29-dual-geometry.md). The one-sided estimate needed for infinitude remains unproved.
