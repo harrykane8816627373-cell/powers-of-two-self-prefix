@@ -8,6 +8,14 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-29　孤立解和单候选原始分段
+
+原分段中，一个指数的全匹配等价于它的下标落在 $J_1\setminus J_0$。新工作参考了独立分支 [research/fixed-prefix-counts 的 a624fa5](https://github.com/harrykane8816627373-cell/powers-of-two-self-prefix/tree/a624fa55aa0e73d9e4a32d79d247bfb32596749f)。以下均为待独立复核的研究稿。
+
+* **固定乘数 1。** [按切点高度筛选有理斜率](research/2026-12-29-isolated.md)及[按层差排除近邻](research/2026-12-29-small-row.md)给出每个充分大的 $d$ 至少有 $\gg 10^{15d/73}$ 个 $d$ 位指数与 $2^k$ 的前 $\lfloor51d/73\rfloor-O(1)$ 位相同。独立分支的相应比例是 $9/13$，它的数量下界较大。新稿还证明，允许按指数分别微调乘数时，可以使这些匹配变成半径 $\gg k^{49/73}$ 内的孤立全匹配。所需相位变化为 $O(k^{-51/73})$，目标区间本身只有 $\asymp 1/k$。
+* **几乎所有固定乘数。** [单候选证明稿](research/2026-12-29-singletons.md)给出无穷多个原始块只有一个候选，并满足 $J_1=\{0\},J_0=\varnothing$。这类命中可以同时具有接近指数本身的孤立半径。弱收敛步骤不能指定相位为 0。
+* **有限检验。** [逐块核验](research/2026-12-29-isolation-checks.md)在 33 个已知解中重建了 23 个单候选块。对全部 16 位指数，乘数 1 附近有 26 个命中相位区间，最近的两条仍在 1 两侧留下严格空隙。见[原始块数据](data/isolation.jsonl)和[相位区间数据](data/arcs.jsonl)。
+
 ## 2026-12-29　真解间距与全区间搜索
 
 **有限范围的间距结论。** 若 $u<v$ 都是解，且 $u\le10^{2000}$，则 $v-u>\sqrt u$。[计算机辅助证明稿](research/2026-12-29-gaps.md)把可能违反结论的数对归到 985 个连分数渐近分数，再以整数区间算术全部排除。这个上限只用于间距。一个没有新解的区间也符合间距结论。
@@ -56,7 +64,7 @@ $$
 ## 从这里继续
 
 1. 先读 [AGENTS.md](AGENTS.md) 和 [下一轮研究任务](docs/04-next.md)。P1 给出右根距离的充分条件，P2 给出傅里叶和的充分条件。
-2. 用 Python 3.10+ 重现基线，无需安装第三方库。第一条命令运行测试，第二、三条核对快照，最后一条演示指定区间扫描。
+2. 用 Python 3.10+ 重现基线，无需安装第三方库。`isolation` 和 `arcs` 分别复查原始块和完整 16 位区间。
 
 ```bash
 python -m unittest discover -s tests -v
@@ -67,6 +75,8 @@ python layers.py --count 3 --direct --check
 python phase.py --check
 python dual.py --count 1 --check
 python pairs.py --check
+python isolation.py isolation --check
+python isolation.py arcs --check
 python blocks.py --limit 1000000000000
 ```
 
@@ -87,3 +97,5 @@ The [fixed-phase distance notes](research/2026-12-29-p1.md) and [stationary phas
 The [dual-sum follow-up](research/2026-12-29-dual.md) rules out same-frequency pairing, studies common divisors across frequencies and derives upper bounds using a [thin-strip lattice count](research/2026-12-29-dual-geometry.md). The one-sided estimate needed for infinitude remains unproved.
 
 The [gap argument](research/2026-12-29-gaps.md) certifies $v-u>\sqrt u$ for two hits $u<v$ with $u\le10^{2000}$. The [adaptive blocks](research/2026-12-29-blocks.md) give a compressed search and count in $O(N^{1/3}\operatorname{polylog}N)$ bit operations. The [complete enumeration](research/2026-12-29-block-checks.md) goes up to $3\cdot10^{18}$ and recovers 17 known hits.
+
+The [isolated-hit draft](research/2026-12-29-isolated.md) gives a proposed matching-prefix ratio of $51/73$ up to a bounded number of digits on every sufficiently large decimal decade. The [singleton argument](research/2026-12-29-singletons.md) gives infinitely many one-candidate hits for almost every phase. Infinitude at phase zero remains unproved.

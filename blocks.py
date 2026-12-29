@@ -108,13 +108,19 @@ class Finder:
         return (e*self.two + base.lo + rest.lo,
                 e*self.dt + base.hi-base.lo + rest.hi-rest.lo)
 
-    def select(self, a, b):
-        """Return the sole possible line or None. Requires START <= a <= b."""
+    def select(self, a, b, pad=0):
+        """Find the one possible line, allowing |ln(multiplier)| <= pad/S.
+
+        This only filters lines. The ordinary interval and runs methods
+        still evaluate the unperturbed multiplier 1.
+        """
         H = cube_root(a)**2
         if a < START or not a <= b < a+H or b > self.limit:
             raise ValueError("invalid block")
         M = (a+b+1)//2
         p, q = slope(self.alpha-self.c//M, self.S, 2*H)
+        if pad < 0 or 32*q*pad >= self.ten:
+            raise ValueError("multiplier range too wide for a single line")
         L = q*self.two-p*self.ten
         dL = q*self.dt+p*self.dd
         log, width = self.log_bounds(M)
@@ -127,9 +133,9 @@ class Finder:
         # Bound the linear, quadratic and log(1+1/k) contributions, rounded up.
         D = max(M-a, b-M)
         linear = (D*(abs(M*L-q*self.S)+M*dL))//M+1
-        if R+err+linear+q*D*D*self.S//(2*a*a)+1 < 0:
+        if R+err+linear+q*D*D*self.S//(2*a*a)+1+q*pad < 0:
             return None
-        if R-err-linear-q*self.S//a-1 >= 0:
+        if R-err-linear-q*self.S//a-1-q*pad >= 0:
             return None
         first = a + (-h*pow(p, -1, q)-a) % q
         if first > b:
