@@ -8,6 +8,14 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-29　不同模数的有理扭转与两模数下界
+
+本轮得到两条可分别检查的路线。仍未证明相位 0 的实部在无穷多个尺度上有严格正余量。以下解析结论都是待独立复核的证明稿。记 $N=Q^2=R^3$，$Q$ 是渐近分数分母。
+
+* **直接给计数作下界。** [两模数判据](research/2026-12-29-moduli-minorant.md)用 $L\asymp R^{6/5}$ 的偶数和 $L/2$，同时改变辅助窗口宽度。得到 $(4\operatorname{Re}\mathcal A_2-\operatorname{Re}\mathcal A_1)/3\le C_0 C_N^{[2]}+O(R^{-1/5})$。同一格网上的对角趋于 $D_0>0$。还需证明非对角项在相位 0 无穷多次超过 $-D_0$ 一个固定正量。这条判据不依赖宽窗计数稿式 (A)。
+* **缩小剩余行列式范围。** [跨模数比较](research/2026-12-29-moduli.md)用频率差消去变化的模逆。一宽一窄配对保持完整平方计数。[频带缩减](research/2026-12-29-moduli-band.md)将新加权和限制在 $R^{1+\eta}<|\det(j,k)|<2Q/R^\kappa$，其中 $\eta,\kappa>0$ 足够小。下端仍依赖宽窗计数稿式 (A)。[新过渡尺度](research/2026-12-29-moduli-edge.md)给出逐项估计失效的界线以及标量求和公式。
+* [有理采样](research/2026-12-29-moduli-sampling.md)控制原来窄窗口的相邻分母之差和等差数列求积误差。[四个分母的复算](research/2026-12-29-moduli-checks.md)给出事后选定的同一光滑窗口，让八个含全部频率对的扭转同时为负。运行 `python moduli.py --check`。
+
 ## 2026-12-29　大行列式的精确相位差与过渡区
 
 本轮得到一组新的充分条件，解析部分仍待独立复核。记 $N=Q^2=R^3$，$Q$ 为渐近分数分母。
@@ -94,6 +102,7 @@ $$
 python -m unittest discover -s tests -v
 python study.py roots --check
 python study.py bands --check
+python moduli.py --check
 python study.py scan --range 59 196 45298 90594
 python layers.py --count 3 --direct --check
 python phase.py --check
@@ -123,3 +132,5 @@ The [dual-sum follow-up](research/2026-12-29-dual.md) rules out same-frequency p
 The [gap argument](research/2026-12-29-gaps.md) certifies $v-u>\sqrt u$ for two hits $u<v$ with $u\le10^{2000}$. The [adaptive blocks](research/2026-12-29-blocks.md) give a compressed search and count in $O(N^{1/3}\operatorname{polylog}N)$ bit operations. The [complete enumeration](research/2026-12-29-block-checks.md) goes up to $3\cdot10^{18}$ and recovers 17 known hits.
 
 The [isolated-hit draft](research/2026-12-29-isolated.md) gives a proposed matching-prefix ratio of $51/73$ up to a bounded number of digits on every sufficiently large decimal decade. The [singleton argument](research/2026-12-29-singletons.md) gives infinitely many one-candidate hits for almost every phase. Infinitude at phase zero remains unproved.
+
+The [comparison across moduli](research/2026-12-29-moduli.md) groups exact determinant twists by frequency difference. The [two-modulus draft](research/2026-12-29-moduli-minorant.md) gives a sufficient condition on two nested grids. Controlling their off-diagonal sum at phase zero remains open.
