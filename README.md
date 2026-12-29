@@ -8,6 +8,14 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-29　每个充分大位数的七成前缀与右根短弧
+
+**固定乘数 1 的部分结果，待独立复核。** [七成前缀证明稿](research/2026-12-29-seven-tenths.md)给出每个充分大的 $d$，至少有 $10^{d/5}$ 个不同的 $d$ 位指数 $k$，其前 $\lceil7d/10\rceil$ 位与 $2^k$ 相同。精确的比例下界为 $23317497/33309820$ 再扣除有界位数。由此提高了原来每个位数的 $51/73$，沿部分位数的 $3/4$ 仍更长。这里没有算出起始位数。
+
+* [两类指数和](research/2026-12-29-prefix-sums.md)逐次处理差分、短移位和光滑 Poisson 变换。`python prefix_bound.py --detail` 用分数复算 57 项的幂次。另用两种偶阶导数处理多行本原方向。
+* [右根与孤立性](research/2026-12-29-prefix-distance.md)给出所有充分大下方渐近分数的 $qD_q\ll X^{9992323/33309820}$，同时处理任意弧起点。要用 P1 解决原题，仍需在指定起点 0 无穷多次达到严格小于 $1/2$ 的固定界。[有限复算](research/2026-12-29-prefix-checks.md)覆盖前七个分母的 1,771,061 层，运行 `python root_cover.py --check`。
+* [单模数交错和](research/2026-12-29-prefix-grid.md)给出另一条独立的充分条件。改用带限下界，取 $L=2\lceil R/8\rceil$，每个方向只用一条线上除原点外的 $L-1$ 个样本。仍未证明相位 0 下这个交错和无穷多次有严格正余量。
+
 ## 2026-12-29　不同模数的有理扭转与两模数下界
 
 本轮得到两条可分别检查的路线。仍未证明相位 0 的实部在无穷多个尺度上有严格正余量。以下解析结论都是待独立复核的证明稿。记 $N=Q^2=R^3$，$Q$ 是渐近分数分母。
@@ -102,6 +110,8 @@ $$
 python -m unittest discover -s tests -v
 python study.py roots --check
 python study.py bands --check
+python prefix_bound.py --detail
+python root_cover.py --check
 python moduli.py --check
 python study.py scan --range 59 196 45298 90594
 python layers.py --count 3 --direct --check
@@ -122,6 +132,8 @@ python blocks.py --limit 1000000000000
 * [Boshernitzan 和 Chaika 关于 Borel–Cantelli 数列的论文](https://arxiv.org/abs/0910.5412) 提供几乎处处收缩目标问题的背景。这里的特殊相位估计在仓库中单独推导。
 
 ## English summary
+
+The [new fixed-phase draft](research/2026-12-29-seven-tenths.md) gives at least $10^{d/5}$ exponents with $\lceil7d/10\rceil$ common leading digits for each sufficiently large digit length $d$. The [right-root estimate](research/2026-12-29-prefix-distance.md) bounds a one-sided distance on every large lower-convergent scale. Both statements await independent review. The [single-grid criterion](research/2026-12-29-prefix-grid.md) still requires a signed lower bound at phase zero.
 
 Does the decimal expansion of $2^k$ start with $k$ infinitely often? The fixed case remains open here. These working notes derive a one-sided lattice-distance criterion, a partial matching-prefix result and a proposed almost-everywhere counting theorem for $10^\theta2^k$. The last theorem does not specialize to phase zero. See [the research queue](docs/04-next.md) for two explicit sufficient conditions and [the reproduction guide](docs/03-computation.md) for integer-only checks.
 

@@ -1,5 +1,9 @@
 # Research handoff
 
+For the new fixed-phase prefix draft read research/2026-12-29-seven-tenths.md and research/2026-12-29-prefix-sums.md. Check the local curvature under short shifts and Legendre transforms, both remainder terms in the A step, and the primitive row count in (6). Run `python prefix_bound.py --detail` for the exponent arithmetic. For P1 read research/2026-12-29-prefix-distance.md and research/2026-12-29-prefix-checks.md and run `python root_cover.py --check`. The arc target and the multiplier phase are different. The full-prefix question is still open.
+
+For the independent alternating grid criterion see research/2026-12-29-prefix-grid.md. This changes the vertical test and the second grid factor. Check the omitted origin, the Nyquist residue and the choice of deleted row before using the diagonal. Positivity at phase zero has not been proved.
+
 The fixed question is open in this repository. Prove or disprove that infinitely many positive integers k have the decimal expansion of 2^k starting with the full decimal expansion of k. Use Chinese for the main research notes. An English abstract is welcome.
 
 Start the current two-modulus route with research/2026-12-29-moduli-minorant.md. Audit the real-part extrapolation, the factor 16 on the even grid and the one-sided convolution. The remaining off-diagonal inequality at phase zero is unproved. The width exponent 3/5 uses only the scalar calculation in research/2026-12-29-moduli-edge.md. For the separate narrow-band route read research/2026-12-29-moduli.md and research/2026-12-29-moduli-band.md. That route needs a much smaller exponent and the fixed-phase counting draft. Check research/2026-12-29-moduli-sampling.md before using a discrete set of denominators. In research/2026-12-29-moduli-checks.md the simultaneous negative example uses a post-selected window distinct from the two-modulus minorant. Run `python moduli.py --check`.
