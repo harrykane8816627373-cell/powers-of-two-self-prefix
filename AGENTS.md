@@ -1,5 +1,7 @@
 # Research handoff
 
+For the phase-zero single-modulus route start with research/2026-12-29-parity-cover.md. Check the variable vertical width, the smaller horizontal cell, the exponential error and the arithmetic endpoint gap before taking positive parts. This is an equivalence with a new test. The required lower bound on infinitely many dyadic scales is open. For the original linear sum read research/2026-12-29-parity-fixed.md. For sharp intervals read research/2026-12-29-parity.md and research/2026-12-29-parity-checks.md. Distinguish the prescribed modulus from density over moduli. Apply the cubic before adding intervals. Run `python parity.py --check` and `python parity.py --bits 320 --check`.
+
 For the new fixed-phase prefix draft read research/2026-12-29-seven-tenths.md and research/2026-12-29-prefix-sums.md. Check the local curvature under short shifts and Legendre transforms, both remainder terms in the A step, and the primitive row count in (6). Run `python prefix_bound.py --detail` for the exponent arithmetic. For P1 read research/2026-12-29-prefix-distance.md and research/2026-12-29-prefix-checks.md and run `python root_cover.py --check`. The arc target and the multiplier phase are different. The full-prefix question is still open.
 
 For the independent alternating grid criterion see research/2026-12-29-prefix-grid.md. This changes the vertical test and the second grid factor. Check the omitted origin, the Nyquist residue and the choice of deleted row before using the diagonal. Positivity at phase zero has not been proved.
