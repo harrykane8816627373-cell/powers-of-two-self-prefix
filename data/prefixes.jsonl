@@ -1,0 +1,5 @@
+{"digits":4,"drop":1,"p":3,"q":10,"special":null,"blocks":38,"checked":33,"up":10,"down":8,"positive":7,"negative":5,"matches":[1,12],"removed":[0,0],"full":[1542]}
+{"digits":7,"drop":2,"p":146,"q":485,"special":null,"blocks":350,"checked":347,"up":99,"down":105,"positive":49,"negative":37,"matches":[1,9,86],"removed":[0,0,0],"full":[1122772]}
+{"digits":10,"drop":3,"p":8651,"q":28738,"special":-243545,"blocks":3467,"checked":5162,"up":929,"down":1032,"positive":480,"negative":532,"matches":[2,14,117,1012],"removed":[0,0,0,0],"full":[2455891300,2830138178]}
+{"digits":13,"drop":4,"p":97879,"q":325147,"special":-3746042,"blocks":34637,"checked":45537,"up":10022,"down":10019,"positive":5089,"negative":5023,"matches":[3,13,116,1037,10112],"removed":[0,0,0,0,0],"full":[2111259099790,3456955336468,4653248164310]}
+{"digits":16,"drop":5,"p":1936274,"q":6432163,"special":null,"blocks":346334,"checked":623729,"up":99795,"down":99734,"positive":49817,"negative":49830,"matches":[0,8,95,1021,10018,99647],"removed":[0,0,0,0,0,0],"full":[]}

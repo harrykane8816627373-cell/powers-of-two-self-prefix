@@ -8,6 +8,18 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-29　每个大位数上的长前缀
+
+固定乘数 1。设 $N=10^{d-1},\ B=10^s$，记 $M(d,s)$ 为 $d$ 位整数 $k$ 中与 $2^k$ 至少前 $d-s$ 位一致的个数。以下三份证明稿仍需独立复核。
+
+* [每个位数的计数](research/2026-12-29-prefixes.md)给出 $B/N^{27/82}\to\infty,\ B=O(N^{1/3})$ 时，去掉至多一条明确的直线后，剩余个数为 $(1+o(1))B$。因此对每个充分大的 $d$，有 $\gg 10^{27d/82}$ 个指数至少前 $\lfloor55d/82\rfloor-O(1)$ 位一致。证明同时处理 $k\bmod B$ 和对数误差。
+* [多条有理斜率的初等构造](research/2026-12-29-many-slopes.md)给出另一条下界。当 $d$ 是某个充分大的渐近分数分母平方的位数，且 $C N^{1/4}\le B\le N^{1/3}$ 时，$M(d,s)\gg B^4/N$。这个构造可以保留更长的前缀，适用的位数受限。
+* [对偶和的五阶导数估计](research/2026-12-29-parallel.md)把 P1 的右根单侧距离改进为 $qD_q\ll\min(q,X^{27/82})$。在 P2 中，所有 $\ell\le Y=o(X^{55/82})$ 的驻相主项之和为 $o(1)$。高频的符号仍待控制。
+
+**有限计算。** [五个完整位数](data/prefixes.jsonl)中，16 位指数有 99647 个前 11 位相同，8 个前 15 位相同，0 个全匹配。[101 位的构造](data/many_slopes.jsonl)只查了 540 个端点，其中 498 个至少前 74 位相同，最长 77 位。两次实验都没有增加已知的全匹配解。
+
+这里的 $B$ 都随 $d$ 增大。原题是 $B=1$，不能用这些渐近公式直接代入。
+
 ## 2026-12-29　真解间距与全区间搜索
 
 **有限范围的间距结论。** 若 $u<v$ 都是解，且 $u\le10^{2000}$，则 $v-u>\sqrt u$。[计算机辅助证明稿](research/2026-12-29-gaps.md)把可能违反结论的数对归到 985 个连分数渐近分数，再以整数区间算术全部排除。这个上限只用于间距。一个没有新解的区间也符合间距结论。
@@ -67,6 +79,8 @@ python layers.py --count 3 --direct --check
 python phase.py --check
 python dual.py --count 1 --check
 python pairs.py --check
+python prefixes.py --check
+python many_slopes.py --check
 python blocks.py --limit 1000000000000
 ```
 
@@ -87,3 +101,5 @@ The [fixed-phase distance notes](research/2026-12-29-p1.md) and [stationary phas
 The [dual-sum follow-up](research/2026-12-29-dual.md) rules out same-frequency pairing, studies common divisors across frequencies and derives upper bounds using a [thin-strip lattice count](research/2026-12-29-dual-geometry.md). The one-sided estimate needed for infinitude remains unproved.
 
 The [gap argument](research/2026-12-29-gaps.md) certifies $v-u>\sqrt u$ for two hits $u<v$ with $u\le10^{2000}$. The [adaptive blocks](research/2026-12-29-blocks.md) give a compressed search and count in $O(N^{1/3}\operatorname{polylog}N)$ bit operations. The [complete enumeration](research/2026-12-29-block-checks.md) goes up to $3\cdot10^{18}$ and recovers 17 known hits.
+
+The [parallel-line estimate](research/2026-12-29-parallel.md) gives $qD_q\ll X^{27/82}$. The [digit-count draft](research/2026-12-29-prefixes.md) gives a lower bound on every sufficiently large decimal decade. A separate [elementary construction](research/2026-12-29-many-slopes.md) gives many longer matches on selected decades. All three results concern relaxed targets.

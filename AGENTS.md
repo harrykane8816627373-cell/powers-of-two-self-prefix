@@ -2,6 +2,8 @@
 
 The fixed question is open in this repository. Prove or disprove that infinitely many positive integers k have the decimal expansion of 2^k starting with the full decimal expansion of k. Use Chinese for the main research notes. An English abstract is welcome.
 
+The latest follow-up is research/2026-12-29-parallel.md and research/2026-12-29-prefixes.md. Check the fifth derivative on lines with negative slope and the deleted layer in the zero mode. The elementary construction in research/2026-12-29-many-slopes.md is independent. Run `python prefixes.py --check` and `python many_slopes.py --check` after changing those experiments. The 101-digit example covers a selection of endpoints only.
+
 Start the local-slope route with research/2026-12-29-blocks.md and research/2026-12-29-gaps.md. See research/2026-12-29-block-checks.md for coverage. The gap test up to 10^2000 excludes short gaps only. The complete enumeration ends at 3*10^18. Run `python pairs.py --check` for the former and `python blocks.py --check` for the latter when changing those algorithms. For the all-scale bound in research/2026-12-29-global.md, audit the exceptional line separately from the exceptional parabola direction.
 
 Read research/2026-12-29-dual.md, its geometry proof and its signed-experiment notes before another P2 attempt. The two same-frequency stationary terms are mutually exclusive. The open tasks in docs/04-next.md supersede the old pairing proposal. The new bounds are proof drafts. Check the sign of the third divided difference before using them. Run `python dual.py --check` when touching the signed experiment. The two-scale snapshot includes the low frequencies and the negative physical tail.
