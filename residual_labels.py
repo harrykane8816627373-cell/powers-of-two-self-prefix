@@ -129,8 +129,10 @@ def angle_count(logs, N):
     return total(logs.ln(5, 4))-total(logs.ln(63, 50))
 
 
-def certificate(j, Z, refine=False):
-    bits, parts = (256, 2) if refine else (192, 1)
+def certificate(j, Z, refine=False, *, extra_bits=0):
+    if extra_bits < 0:
+        raise ValueError("extra precision must be nonnegative")
+    bits, parts = (256+extra_bits, 2) if refine else (192+extra_bits, 1)
     N = 1 << j
     left, right, found = window(j, Z, bits, parts)
     angles = angle_count(Logs(bits), N)
