@@ -8,6 +8,21 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-30　有限频率的精确计数与连续枚举
+
+**固定乘数 1。无穷性与对数计数律仍未证明。** 下面的解析结果是待独立复核的证明稿。
+
+* [二阶判据](research/2026-12-30-two-by-two.md)把每个充分大的 $[N,2N)$ 分组，每组只需三个实数和 $s_0,s_1,s_2$。该区间有解当且仅当至少一组满足 $s_0+s_2>0$ 或 $s_0s_2-s_1^2<0$。尚未证明无穷多个二进制尺度上至少一组通过这个检验。
+* [计数矩阵](research/2026-12-30-inertia.md)把 $[N,2N)$ 内的真解数表示为实对称矩阵超过 $e^{-\lceil(\ln N)^3\rceil}$ 的特征值个数。对每个充分大的整数 $N$ 适用，包含贴边解。矩阵保留小分母，只用非零频率。[四个有限证书](research/2026-12-30-inertia-checks.md)核实了原构造的 1、0、2、1 四个计数结果。
+* [线性带宽版本](research/2026-12-30-linear-band.md)对任意固定 $a>0$ 使用 $1\le |h|\le(2\ln10+(\ln N)^{-a})N$。常数 $2\ln10$ 对逐个整数使用零均值、弧外非正的测试渐近最优。尚缺无穷多个层上正特征值的独立下界。
+* [带符号的横窗](research/2026-12-30-walsh.md)对固定频率窗分离同一标签的贡献。在允许给横窗乘符号后，条件结论不再要求主要标签个数有界。全正号的原始 $S_N$ 仍未解决。文末有一个非负权反例模型。
+* [无间隙枚举](research/2026-12-30-cube-sieve.md)覆盖 $1\le k<10^{27}$，**共 25 个解**，最大为 $809676660680685057926257399$。以前完整枚举到 $3\cdot10^{18}$ 得 17 个解。扩展区间的 8 个都已在旧的局部窗口中出现。新筛法需要支持 128 位整数的 C++17 编译器，原 Python 实验不受影响。
+
+```bash
+python inertia_check.py --check
+python cube_sieve.py --check --threads 8
+```
+
 ## 2026-12-30　双窄窗下二阶修正的抵消
 
 固定相位 0，沿用[双窄窗稿](research/2026-12-30-crossing-grid.md)的 $S_N$。**仍未独立证明 $\limsup_{N=2^j\to\infty}N^4|S_N|>1$。** 以下推导待独立复核。
@@ -78,7 +93,7 @@ $$
 * [保留正负两种符号](research/2026-12-30-signed.md)时，先相加再取正部的平方积分，相比各层分别取正部再算平方和，损失至多为 $o(J+H)$。这一估计使用固定代数中心的十进制逼近性质。**还没有独立的正贡献下界。**
 * [同路径重复计数与联合能量](research/2026-12-30-joint.md)给出一个上界。当 $X=2^J$，$X\le n<2X^2$，$0\le b<2^r$ 时，满足 $n$ 和 $2^rn+b$ 都是真解的整数对 $(n,b)$ 至多有 $O(4^r)$ 个。从单模数样本恢复整数标签后，任取模长为 1 的层系数，平方积分为 $H+O(H^{3/4})$。只要 $H>0$，它至少为 $1/2$。此下界仍允许整个区间无解。
 * [嵌套路径与三层构造](research/2026-12-30-paths.md)限制了同一条路径上的多次命中。对放宽的目标，可以在连续三层同时匹配接近一半的十进制前缀。这个构造没有给出全匹配。
-* [有限计算](research/2026-12-30-joint-checks.md)排除了 $k\le10^{100000}$ 时 $k$ 与 $2k$ 或 $2k+1$ 同为真解的可能。运行 `python joint.py --check`。这一上限只用于相邻配对，所有单个解的完整枚举仍到 $3\cdot10^{18}$。以上证明稿均待独立复核。
+* [有限计算](research/2026-12-30-joint-checks.md)排除了 $k\le10^{100000}$ 时 $k$ 与 $2k$ 或 $2k+1$ 同为真解的可能。运行 `python joint.py --check`。这一上限只用于相邻配对，该轮所有单个解的完整枚举到 $3\cdot10^{18}$。以上证明稿均待独立复核。
 
 ## 2026-12-29　固定相位 0 与单模数交错和
 
@@ -184,7 +199,7 @@ $$
 ## 从这里继续
 
 1. 先读 [AGENTS.md](AGENTS.md) 和 [下一轮研究任务](docs/04-next.md)。P1 给出右根距离的充分条件，P2 给出傅里叶和的充分条件。
-2. 用 Python 3.10+ 重现基线，无需安装第三方库。`isolation` 和 `arcs` 分别复查原始块和完整 16 位区间。
+2. 用 Python 3.10+ 重现原基线，无需安装第三方库。`isolation` 和 `arcs` 分别复查原始块和完整 16 位区间。
 
 ```bash
 python -m unittest discover -s tests -v
@@ -213,6 +228,8 @@ python blocks.py --limit 1000000000000
 
 ## English summary
 
+The [finite-frequency matrix](research/2026-12-30-inertia.md) gives a proposed exact count, including boundary hits, via the number of eigenvalues above a small positive threshold. The [linear bandwidth variant](research/2026-12-30-linear-band.md) approaches the sharp leading constant for its class of one-variable tests. The [two-by-two reduction](research/2026-12-30-two-by-two.md) tests the trace and determinant in each group. Positivity infinitely often remains open. A separate [integer sieve](research/2026-12-30-cube-sieve.md) covers $1\le k<10^{27}$ with 25 known hits.
+
 The [new fixed-phase draft](research/2026-12-29-seven-tenths.md) gives at least $10^{d/5}$ exponents with $\lceil7d/10\rceil$ common leading digits for each sufficiently large digit length $d$. The [right-root estimate](research/2026-12-29-prefix-distance.md) bounds a one-sided distance on every large lower-convergent scale. Both statements await independent review. The [single-grid criterion](research/2026-12-29-prefix-grid.md) still requires a signed lower bound at phase zero.
 
 Does the decimal expansion of $2^k$ start with $k$ infinitely often? The fixed case remains open here. These working notes derive a one-sided lattice-distance criterion, a partial matching-prefix result and a proposed almost-everywhere counting theorem for $10^\theta2^k$. The last theorem does not specialize to phase zero. See [the research queue](docs/04-next.md) for two explicit sufficient conditions and [the reproduction guide](docs/03-computation.md) for integer-only checks.
@@ -221,7 +238,7 @@ The [fixed-phase distance notes](research/2026-12-29-p1.md) and [stationary phas
 
 The [dual-sum follow-up](research/2026-12-29-dual.md) rules out same-frequency pairing, studies common divisors across frequencies and derives upper bounds using a [thin-strip lattice count](research/2026-12-29-dual-geometry.md). The one-sided estimate needed for infinitude remains unproved.
 
-The [gap argument](research/2026-12-29-gaps.md) certifies $v-u>\sqrt u$ for two hits $u<v$ with $u\le10^{2000}$. The [adaptive blocks](research/2026-12-29-blocks.md) give a compressed search and count in $O(N^{1/3}\operatorname{polylog}N)$ bit operations. The [complete enumeration](research/2026-12-29-block-checks.md) goes up to $3\cdot10^{18}$ and recovers 17 known hits.
+The [gap argument](research/2026-12-29-gaps.md) certifies $v-u>\sqrt u$ for two hits $u<v$ with $u\le10^{2000}$. The [adaptive blocks](research/2026-12-29-blocks.md) give a compressed search and count in $O(N^{1/3}\operatorname{polylog}N)$ bit operations. The earlier [complete enumeration](research/2026-12-29-block-checks.md) goes up to $3\cdot10^{18}$ and recovers 17 known hits.
 
 The [isolated-hit draft](research/2026-12-29-isolated.md) gives a proposed matching-prefix ratio of $51/73$ up to a bounded number of digits on every sufficiently large decimal decade. The [singleton argument](research/2026-12-29-singletons.md) gives infinitely many one-candidate hits for almost every phase. Infinitude at phase zero remains unproved.
 

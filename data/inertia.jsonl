@@ -1,0 +1,4 @@
+{"N":1024,"J":334,"degree":341683,"first_ratio_loss_scaled_ceiling":8974,"other_terms_checked":2,"exponents":[1542],"eigenvalues_above":1}
+{"N":2048,"J":444,"degree":908869,"first_ratio_loss_scaled_ceiling":6753,"other_terms_checked":0,"exponents":[],"eigenvalues_above":0}
+{"N":65536,"J":1365,"degree":89455276,"first_ratio_loss_scaled_ceiling":2198,"other_terms_checked":50,"exponents":[77075,113939],"eigenvalues_above":2}
+{"N":1048576,"J":2665,"degree":2794452376,"first_ratio_loss_scaled_ceiling":1126,"other_terms_checked":101,"exponents":[1122772],"eigenvalues_above":1}
