@@ -8,6 +8,56 @@ $$
 
 例如 $2^6=64$，$2^{10}=1024$，下一个解是 $1542$。数列见 [OEIS A100129](https://oeis.org/A100129)。Zihang Fang 的[预印本第 7 节](https://arxiv.org/pdf/2607.23662#page=47)将无穷性及对数计数律列为开放问题 7.1 和 7.2。下列推导是待独立检查的研究稿，未主张文献首创性。
 
+## 2026-12-30　从非零交错样本检验有限收敛
+
+**仍缺高频平方和的独立下界。** 本轮保持乘数 1，继续追问上一稿的联合统计量能否收敛到有限值。以下是新的证明稿。
+
+* [从交错样本构造总量](research/2026-12-30-samples.md)直接用原有非零格点，不逐项舍入或判正。利用精确上边界 $n+1$ 得到固定圆弧的计数恒等式。[小分母下界](research/2026-12-30-primitive.md)表明，在有符号的和中，合并每个方向的所有倍数后，约分分母 $q\le N^{267/400}$ 的总负损失在二进制尺度上可求和。
+* [高频矩阵](research/2026-12-30-matrix.md)给出两种互斥的特征值范围。若联合统计量有限收敛，则最大特征值的正部至多为 $O(j^{-4})$。若真解无穷，则无穷多个 $N=2^j$ 上它至少是矩阵维数的固定正比例。
+* [去对角平方和](research/2026-12-30-energy.md)把维数改为 $d=N^2$。只用约分分母 $q>N^{4/3}/(\ln N)^2$ 的显式高频，按式 (1) 先合并每个矩阵元内的所有频率，再对第 $N+1$ 至 $d-1$ 个非零矩取加权平方和 $E_N$。有限收敛迫使 $E_{2^j}=O(j^{-5})$。真解无穷则有无穷多个 $j$ 使其超过固定正数。全边界版的最高频率为 $\lceil\exp((\ln N)^3)\rceil$，代价很高。**尚未证明 $\sum_j E_{2^j}$ 发散。**
+* [整数复算及反例](research/2026-12-30-sample-checks.md)使用另一个对数交错判据，核对 15 个区间、固定圆弧和低阶漏报。运行 `python sample_bias.py --check`。未计算全尺寸高频矩阵，未扩大已知完整枚举范围。
+
+## 2026-12-30　只用原排列的跨尺度判据
+
+[原排列稿](research/2026-12-30-unshifted.md)保留每个单模数重构值的符号，按所在层做奇函数归一化。令 $H$ 为 $[2^J,2^{K+1})$ 内真解数。对所有 $K\ge J$，把每个值除以区间长度，跨层合并后取正部积分，得到
+$$
+ (1/4-o_J(1))H-O(e^{-cJ^{5/2}})\le L_{J,K}\le H+O(e^{-cJ^{5/2}}).
+$$
+同一条二进制路径上的三个近点只能出现在局部连续三层。这限制了较粗负项的大小和较细负项的覆盖面积。若保留平方积分，预先给部分层乘 $13/10$ 也能得到可比较的下界。两种办法都使用原来的区间编号、固定乘数 1，不限制总层数。证明稿仍待复核。
+
+固定起点后，原题等价于联合和的 $L^1$ 范数加上其带符号积分趋于无穷。**仍未从交错样本独立证明这个量无界。** 运行 `python -m unittest discover -s tests -p test_unshifted.py -v` 查看有限核验。
+
+## 2026-12-30　把跨层抵消控制到实际正贡献的相对尺度
+
+[区间平移稿](research/2026-12-30-separation.md)保留乘数 1 和原来的单模数样本，只改变各层整数在实轴上的区间编号。令 $D$ 为各层分别取正部后的平方积分之和，$P_t$ 为先在平移 $t$ 下合并各层、再取正部的平方积分。在 $J\le j\le K\le2J$ 中，对 $[J^{12},2J^{12}]$ 内任意 $M$ 个不同整数平移，得到 $\sum_t |P_t-D|\ll D$。平均误差降至 $O(D/M)$，允许正贡献极小。
+
+另取 $J=l^2,\ K=(l+1)^2-1$，每段只需原编号和 $l^2+3$ 两种编号。保号归一化后的联合量超过 $1/2$，当且仅当这一段有真解（充分大的 $l$）。[有限反例与核验](research/2026-12-30-separation-checks.md)中，某个单独平移使模型里的真解 1542 被两个负项完全抵消。运行 `python separation.py --check`。这些结论待独立复核，**尚缺无穷多段出现正贡献的证明**。
+
+## 2026-12-30　固定相位 0 下的跨尺度联合正性
+
+令 $J\le K\le2J$，$H$ 是 $[2^J,2^{K+1})$ 的真解数。新稿把各层的整数 $n$ 放到 $[1,2)$ 上的区间 $[n/2^j,(n+1)/2^j)$。这里积分只用来核对二进制区间是否重合，乘数始终为 1。
+
+* [保留正负两种符号](research/2026-12-30-signed.md)时，先相加再取正部的平方积分，相比各层分别取正部再算平方和，损失至多为 $o(J+H)$。这一估计使用固定代数中心的十进制逼近性质。**还没有独立的正贡献下界。**
+* [同路径重复计数与联合能量](research/2026-12-30-joint.md)给出一个上界。当 $X=2^J$，$X\le n<2X^2$，$0\le b<2^r$ 时，满足 $n$ 和 $2^rn+b$ 都是真解的整数对 $(n,b)$ 至多有 $O(4^r)$ 个。从单模数样本恢复整数标签后，任取模长为 1 的层系数，平方积分为 $H+O(H^{3/4})$。只要 $H>0$，它至少为 $1/2$。此下界仍允许整个区间无解。
+* [嵌套路径与三层构造](research/2026-12-30-paths.md)限制了同一条路径上的多次命中。对放宽的目标，可以在连续三层同时匹配接近一半的十进制前缀。这个构造没有给出全匹配。
+* [有限计算](research/2026-12-30-joint-checks.md)排除了 $k\le10^{100000}$ 时 $k$ 与 $2k$ 或 $2k+1$ 同为真解的可能。运行 `python joint.py --check`。这一上限只用于相邻配对，所有单个解的完整枚举仍到 $3\cdot10^{18}$。以上证明稿均待独立复核。
+
+## 2026-12-29　固定相位 0 与单模数交错和
+
+**全覆盖判据，尚缺无穷多次的正下界。** [证明稿](research/2026-12-29-parity-cover.md)在每个 $N=2^j$ 只用 $L=2\lceil N^{1/3}/8\rceil$ 的非零样本。调整局部方向和两条真实边界，先对每个小区间做交错和，再取正部相加为 $\mathcal P_N$。充分大时，$[N,2N]$ 有解必使 $\mathcal P_N>\exp(-(\ln N)^3)$，而通过该阈值必在 $[N-N^{2/3},2N+N^{2/3}]$ 有解。因此这些尺度无穷多个与原题等价。证明使用相位 0 的对数线性形式下界。
+
+* [保留原窗口与原模数](research/2026-12-29-parity-fixed.md)时，奇数项和去掉原点的偶数项有相同的正主项，逐方向差值的绝对值之和为 $O_\varepsilon(R^{9/10+\varepsilon})$。原总和可以用每方向 $O_A(\log R)$ 个加权近邻样本逼近到 $O_A(R^{-A})$。这未判定原总和的符号。
+* [真实区间的整值版本](research/2026-12-29-parity.md)中，单区间交错和达到 2 就有真解。每个固定真命中区间在偶模数中的检出密度为 $1/4$。密度针对变动的模数，不能推出指定尺度有解。
+* [整数复算与反例](research/2026-12-29-parity-checks.md)覆盖 606 层，逐层检验前 4096 个偶模数。不同层先合并会误报。运行 `python parity.py --check`。以上三篇均为待独立复核的证明稿。
+
+## 2026-12-29　每个充分大位数的七成前缀与右根短弧
+
+**固定乘数 1 的部分结果，待独立复核。** [七成前缀证明稿](research/2026-12-29-seven-tenths.md)给出每个充分大的 $d$，至少有 $10^{d/5}$ 个不同的 $d$ 位指数 $k$，其前 $\lceil7d/10\rceil$ 位与 $2^k$ 相同。精确的比例下界为 $23317497/33309820$ 再扣除有界位数。由此提高了原来每个位数的 $51/73$，沿部分位数的 $3/4$ 仍更长。这里没有算出起始位数。
+
+* [两类指数和](research/2026-12-29-prefix-sums.md)逐次处理差分、短移位和光滑 Poisson 变换。`python prefix_bound.py --detail` 用分数复算 57 项的幂次。另用两种偶阶导数处理多行本原方向。
+* [右根与孤立性](research/2026-12-29-prefix-distance.md)给出所有充分大下方渐近分数的 $qD_q\ll X^{9992323/33309820}$，同时处理任意弧起点。要用 P1 解决原题，仍需在指定起点 0 无穷多次达到严格小于 $1/2$ 的固定界。[有限复算](research/2026-12-29-prefix-checks.md)覆盖前七个分母的 1,771,061 层，运行 `python root_cover.py --check`。
+* [单模数交错和](research/2026-12-29-prefix-grid.md)给出另一条独立的充分条件。改用带限下界，取 $L=2\lceil R/8\rceil$，每个方向只用一条线上除原点外的 $L-1$ 个样本。仍未证明相位 0 下这个交错和无穷多次有严格正余量。
+
 ## 2026-12-29　不同模数的有理扭转与两模数下界
 
 本轮得到两条可分别检查的路线。仍未证明相位 0 的实部在无穷多个尺度上有严格正余量。以下解析结论都是待独立复核的证明稿。记 $N=Q^2=R^3$，$Q$ 是渐近分数分母。
@@ -102,6 +152,8 @@ $$
 python -m unittest discover -s tests -v
 python study.py roots --check
 python study.py bands --check
+python prefix_bound.py --detail
+python root_cover.py --check
 python moduli.py --check
 python study.py scan --range 59 196 45298 90594
 python layers.py --count 3 --direct --check
@@ -122,6 +174,8 @@ python blocks.py --limit 1000000000000
 * [Boshernitzan 和 Chaika 关于 Borel–Cantelli 数列的论文](https://arxiv.org/abs/0910.5412) 提供几乎处处收缩目标问题的背景。这里的特殊相位估计在仓库中单独推导。
 
 ## English summary
+
+The [new fixed-phase draft](research/2026-12-29-seven-tenths.md) gives at least $10^{d/5}$ exponents with $\lceil7d/10\rceil$ common leading digits for each sufficiently large digit length $d$. The [right-root estimate](research/2026-12-29-prefix-distance.md) bounds a one-sided distance on every large lower-convergent scale. Both statements await independent review. The [single-grid criterion](research/2026-12-29-prefix-grid.md) still requires a signed lower bound at phase zero.
 
 Does the decimal expansion of $2^k$ start with $k$ infinitely often? The fixed case remains open here. These working notes derive a one-sided lattice-distance criterion, a partial matching-prefix result and a proposed almost-everywhere counting theorem for $10^\theta2^k$. The last theorem does not specialize to phase zero. See [the research queue](docs/04-next.md) for two explicit sufficient conditions and [the reproduction guide](docs/03-computation.md) for integer-only checks.
 
