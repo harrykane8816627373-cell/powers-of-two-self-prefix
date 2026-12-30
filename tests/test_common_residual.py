@@ -1,38 +1,8 @@
 """Finite checks for the reconstructed difference, with no floating point."""
 from unittest import TestCase
 
-from cert import I, Logs, Unresolved, power_floor
-
-
-def reconstruct(logs, d, digits):
-    p = (logs.two*d).floor_ratio(logs.ten)
-    if p <= digits:
-        raise ValueError("use a large difference")
-    unit = 10**digits
-    base = power_floor(d, p-digits, 2*digits+40)-unit
-    if base <= 0:
-        raise Unresolved("denominator too small")
-    # d*unit/(base+1) <= x_d <= d*unit/base
-    n = (d*unit)//(base+1)
-    if n != (d*unit)//base:
-        raise Unresolved("ambiguous floor of the reconstructed position")
-    step = logs.two*d-logs.ten*p
-    top = logs.ln(n+d, n)-step
-    left, right = logs.ln(n+1, n), logs.ln(n+d+1, n+d)
-    bottom = left-right
-    # Independently verify n < x_d < n+1 by logarithms.
-    if top.lo <= 0 or (bottom-top).lo <= 0:
-        raise Unresolved("ambiguous interpolation")
-    shift = I(top.lo*left.lo//bottom.hi, (top.hi*left.hi+bottom.lo-1)//bottom.lo)
-    xi = logs.two*n-logs.ln(n)-shift
-    m = xi.floor_ratio(logs.ten)
-    residual = xi-logs.ten*m
-    other = logs.two*(n+d)-logs.ten*(m+p)-logs.ln(n+d)
-    check = I(top.lo*right.lo//bottom.hi, (top.hi*right.hi+bottom.lo-1)//bottom.lo)
-    common = other-check
-    if common.hi < residual.lo or common.lo > residual.hi:
-        raise ArithmeticError("disjoint enclosures for the common residual")
-    return n, m, p, top, bottom, residual, right
+from cert import Logs, power_floor
+from residual_bands import reconstruct
 
 
 def sample(logs, j, digits):
