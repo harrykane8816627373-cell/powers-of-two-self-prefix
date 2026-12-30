@@ -1,0 +1,5 @@
+{"j":120,"block":1048576,"primitive":524288,"removed":32,"order":96,"max_delta_lt_power_of_two":-2}
+{"j":192,"block":4294967296,"primitive":2147483648,"removed":32,"order":96,"max_delta_lt_power_of_two":-8}
+{"j":240,"block":1099511627776,"primitive":549755813888,"removed":32,"order":96,"max_delta_lt_power_of_two":-12}
+{"j":336,"block":72057594037927936,"primitive":36028797018963968,"removed":32,"order":96,"max_delta_lt_power_of_two":-20}
+{"j":384,"block":18446744073709551616,"primitive":9223372036854775808,"removed":32,"order":96,"max_delta_lt_power_of_two":-24}
