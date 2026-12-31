@@ -2,6 +2,12 @@
 
 目标始终是十进制下乘数恰好为 1 的问题。优先做独立检验，再决定是否扩展。
 
+## 2026-12-31　单端与双端的除数交换
+
+1. [单端稿](../research/2026-12-31-single-switch.md)的 $b=0$ 在原模数和中出现 $D_Q$ 次权重，在互补因子和中权重为零。核对式 (3) 的 $-\gamma$。[三维格稿](../research/2026-12-31-single-lattice.md)检查对偶格第三坐标、式 (3) 的例外数、式 (5) 的不同步长及式 (6) 只有两个曲率方向。下一步是直接估计 $\mathcal D_N$ 的负偏差，不能在式 (2) 中预设零格有正质量。
+2. [双端余量稿](../research/2026-12-31-single-remainder.md)先核对 $C=bf/c$ 和沿 $\theta$ 而非固定 $x$ 的导数，再按两个格距计数。对[联合矩阵稿](../research/2026-12-31-single-matrix.md)先查宽核的负尾、式 (5) 中只作为线性相位的 $-Huv$、扣除零倍数的常数及式 (7) 的既约分母。试按实际的 $r+\{E\}-sJ$ 合并不同大分母。式 (3) 是待证目标。
+3. [恢复稿](../research/2026-12-31-single-recover.md)把二元域满秩与实数组的稳定性分开。[有限核验](../research/2026-12-31-single-checks.md)运行 `python single_cells.py --check`、`python single_cells.py --refine --check` 和 `python -m unittest discover -s tests -p test_single_cells.py -v`。最后一条也核查差分指数、双端判别式的结式及矩阵常数。有限层的硬窗不能验证光滑渐近误差。
+
 ## 2026-12-31　相位零的联合矩阵与整数余量
 
 1. 先复核[整数余量稿](../research/2026-12-31-cell-modulus.md)式 (1) 的 $n-j$ 和 $-dm$。式 (4) 的频率走 $\mathbb Z-ha/M$，须固定 $d,p$ 两个余数。再查式 (5) 中 $V'$、同一小片的格方向和式 (6) 两处面积因子。下一步要对 $r=0$ 取得独立下界。只将一个小模数换成另一个，仍可能集中于非零倍数。

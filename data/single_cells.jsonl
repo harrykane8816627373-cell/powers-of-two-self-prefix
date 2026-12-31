@@ -1,0 +1,4 @@
+{"j":10,"B":256,"Q":180,"totals":[38,49],"large":[180,34],"switched":[0,34],"root":64,"rebuilt":[1,0],"selected":[1542]}
+{"j":12,"B":1024,"Q":511,"totals":[184,166],"large":[2,166],"switched":[2,166],"root":128,"rebuilt":[0,0],"selected":[]}
+{"j":14,"B":4096,"Q":1446,"totals":[684,636],"large":[218,438],"switched":[218,438],"root":256,"rebuilt":[0,0],"selected":[]}
+{"j":16,"B":16384,"Q":4091,"totals":[2762,2798],"large":[5504,1849],"switched":[1413,1849],"root":512,"rebuilt":null,"selected":[77075]}
