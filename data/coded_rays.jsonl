@@ -1,0 +1,7 @@
+{"j":8,"candidates":0,"hits":[],"signed":0,"decoded":0,"edges":0,"nonzero_shifts":0,"min_abs_shift":0,"error_units":[2380371094,2380490304]}
+{"j":10,"candidates":2,"hits":[[1542,461,122]],"signed":1025,"decoded":1,"edges":0,"nonzero_shifts":4096,"min_abs_shift":1023,"error_units":[71525662,71526127]}
+{"j":12,"candidates":2,"hits":[],"signed":0,"decoded":0,"edges":0,"nonzero_shifts":0,"min_abs_shift":0,"error_units":[2235175,2235176]}
+{"j":16,"candidates":4,"hits":[[77075,23197,105947],[113939,34294,56023]],"signed":2,"decoded":2,"edges":0,"nonzero_shifts":262144,"min_abs_shift":2,"error_units":[2183,2183]}
+{"j":20,"candidates":2,"hits":[[1122772,337982,1195987]],"signed":-1048575,"decoded":1,"edges":0,"nonzero_shifts":4194304,"min_abs_shift":1048575,"error_units":[3,3]}
+{"j":22,"candidates":2,"hits":[],"signed":0,"decoded":0,"edges":0,"nonzero_shifts":0,"min_abs_shift":0,"error_units":[1,1]}
+{"j":31,"candidates":3,"hits":[[2455891300,739296938,3208209228],[2830138178,851956474,3821874148]],"signed":-4294967294,"decoded":2,"edges":0,"nonzero_shifts":8589934592,"min_abs_shift":2,"error_units":[1,1]}
