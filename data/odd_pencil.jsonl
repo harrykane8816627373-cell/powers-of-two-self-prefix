@@ -1,0 +1,6 @@
+{"j":8,"B":128,"candidates":21,"sizes":[11,10],"counts":[0,0],"first":[null,null],"hits":[]}
+{"j":10,"B":256,"candidates":20,"sizes":[10,10],"counts":[0,1],"first":[null,1],"hits":[1542]}
+{"j":12,"B":256,"candidates":20,"sizes":[10,10],"counts":[0,0],"first":[null,null],"hits":[]}
+{"j":16,"B":256,"candidates":38,"sizes":[19,19],"counts":[0,2],"first":[null,1],"hits":[77075,113939]}
+{"j":20,"B":512,"candidates":36,"sizes":[18,18],"counts":[0,1],"first":[null,8],"hits":[1122772]}
+{"j":22,"B":512,"candidates":48,"sizes":[24,24],"counts":[0,0],"first":[null,null],"hits":[]}
